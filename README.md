@@ -58,12 +58,6 @@ spec:
 - Terraform >= 1.3 and AzureRM 5
 - Azure provider configured
 
-## AzureRM 5 upgrade
-
-AzureRM 5 uses the managed identity's resource ID through `user_assigned_identity_id`.
-The module keeps its existing Terraform resource addresses and federation subjects.
-See the [AzureRM 5 upgrade guide](https://github.com/hashicorp/terraform-provider-azurerm/blob/v5.16.0/website/docs/guides/5.0-upgrade-guide.html.markdown) before upgrading an existing deployment.
-
 ## Development checks
 
 Install the tools in `.tool-versions` and run `scripts/verify.sh`.
