@@ -1,8 +1,8 @@
 module "resource_group" {
-  source = "https://github.com/michielvha/terraform-azurerm-resourcegroup.git?ref=main"
+  source = "git::https://github.com/michielvha/terraform-azurerm-resource-group.git?ref=00336df29ddb7e27a228800a9a06baf565c798a6"
 
-  location    = "westeurope"
-  project     = "app"
+  location = "westeurope"
+  project  = "app"
 }
 
 module "federated_credentials" {

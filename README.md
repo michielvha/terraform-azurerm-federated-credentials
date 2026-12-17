@@ -55,21 +55,31 @@ spec:
 ## Prerequisites
 
 - Azure Kubernetes Service (AKS) cluster with OIDC issuer enabled
-- Terraform >= 0.13
+- Terraform >= 1.3 and AzureRM 5
 - Azure provider configured
+
+## Development checks
+
+Install the tools in `.tool-versions` and run `scripts/verify.sh`.
+Use `git config core.hooksPath .githooks` to check staged Terraform formatting.
+After changing module inputs or outputs, regenerate the README with `terraform-docs .`.
+The example uses a committed provider lock. Validation and the mocked tests need no Azure backend.
+Trivy blocks on misconfiguration findings. Use Checkov in report mode when comparing scanner coverage.
+The release workflow verifies the default-branch commit before creating a tag and GitHub release.
 
 <!-- BEGIN_TF_DOCS -->
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >=4.0.0,<5.0.0 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | >=4.0.0,<5.0.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -78,14 +88,14 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_federated_identity_credential.federated_identity_credentials](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/federated_identity_credential) | resource |
 | [azurerm_user_assigned_identity.user_assigned_identity](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/user_assigned_identity) | resource |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_audience"></a> [audience](#input\_audience) | The audience for the federated identity credential | `string` | `"api://AzureADTokenExchange"` | no |
 | <a name="input_base_resource_name"></a> [base\_resource\_name](#input\_base\_resource\_name) | The base name for resources, e.g. 'myapp' | `string` | n/a | yes |
 | <a name="input_custom_subjects"></a> [custom\_subjects](#input\_custom\_subjects) | Custom subject strings (use this for advanced scenarios or non-standard subjects) | `list(string)` | `[]` | no |
@@ -99,7 +109,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_object_id"></a> [object\_id](#output\_object\_id) | The Object ID of the User Assigned Identity. |
 <!-- END_TF_DOCS -->
 

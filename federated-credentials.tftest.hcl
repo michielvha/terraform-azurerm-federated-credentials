@@ -1,0 +1,31 @@
+mock_provider "azurerm" {}
+
+run "preserves_federated_subjects" {
+  command = plan
+
+  variables {
+    base_resource_name = "fixture"
+    purpose            = "gitops"
+    oidc_issuer_url    = "https://issuer.example.com/"
+    resource_group = {
+      id       = "/subscriptions/00000000-0000-0000-0000-000000000001/resourceGroups/fixture"
+      name     = "fixture"
+      location = "westeurope"
+      tags     = {}
+    }
+    service_accounts = [{ name = "controller", namespace = "argocd" }]
+    custom_subjects  = ["system:serviceaccount:argocd:controller", "system:serviceaccount:argocd:server"]
+  }
+
+  assert {
+    condition     = length(azurerm_user_assigned_identity.user_assigned_identity) == 1
+    error_message = "The workload identities should share one managed identity."
+  }
+
+  assert {
+    condition = toset(keys(azurerm_federated_identity_credential.federated_identity_credentials)) == toset([
+      "system:serviceaccount:argocd:controller", "system:serviceaccount:argocd:server",
+    ])
+    error_message = "Each distinct service account should keep its existing Terraform resource address."
+  }
+}
