@@ -9,11 +9,10 @@ resource "azurerm_user_assigned_identity" "user_assigned_identity" {
 }
 
 resource "azurerm_federated_identity_credential" "federated_identity_credentials" {
-  for_each            = toset(local.all_subjects)
-  parent_id           = azurerm_user_assigned_identity.user_assigned_identity[0].id
-  audience            = [var.audience]
-  name                = replace(each.value, ":", "_")
-  resource_group_name = var.resource_group.name
-  issuer              = var.oidc_issuer_url
-  subject             = each.value
+  for_each                  = toset(local.all_subjects)
+  user_assigned_identity_id = azurerm_user_assigned_identity.user_assigned_identity[0].id
+  audience                  = [var.audience]
+  name                      = replace(each.value, ":", "_")
+  issuer                    = var.oidc_issuer_url
+  subject                   = each.value
 }
