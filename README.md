@@ -1,5 +1,7 @@
 # Azure Federated Credentials Terraform Module
 
+> This repository is archived in favor of the maintained [vhco-pro Azure federated credentials module](https://github.com/vhco-pro/terraform-azurerm-federated-credentials). The new module starts at [v0.1.0](https://github.com/vhco-pro/terraform-azurerm-federated-credentials/releases/tag/v0.1.0). Existing Git tags and commits remain available here for pinned consumers.
+
 This Terraform module creates an Azure User Assigned Identity with Federated Identity Credentials, enabling secure authentication between Kubernetes service accounts and Azure resources using OpenID Connect (OIDC).
 
 ## Overview
